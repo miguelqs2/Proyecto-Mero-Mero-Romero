@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mero Mero Romero | Panel de administrador</title>
+<style>
+:root{--blue:#0e609e;--blue2:#0879bd;--ink:#263d58;--muted:#6f86a2;--bg:#edf5fc;--line:#d7e4f0;--white:#fff;--green:#08a66a;--orange:#ef990d;--red:#e34c4c;--sky:#e7f3fc}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}a{text-decoration:none;color:inherit}.layout{min-height:100vh;display:flex}.sidebar{width:254px;background:var(--blue);color:#fff;padding:26px 14px 22px;display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;height:100vh;overflow-y:auto;z-index:50}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 23px;border-bottom:1px solid rgba(255,255,255,.2)}.brand-mark{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--blue);font-weight:800;display:grid;place-items:center}.brand-name{font-weight:800;font-size:17px;line-height:1.1}.brand-name small{display:block;font-size:10px;letter-spacing:.5px;margin-top:4px}.side-label{font-size:10px;font-weight:800;color:#c8e5fa;margin:24px 10px 14px}.nav{display:grid;gap:7px}.nav a{padding:13px 14px;border-radius:10px;display:flex;gap:13px;align-items:center;font-size:14px;color:#e9f5ff}.nav a .ico{width:18px;text-align:center;font-size:17px}.nav a:hover,.nav a.active{background:#1174b6;color:#fff;font-weight:700}.side-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.2);padding:24px 8px 0;font-size:12px}.session{display:flex;align-items:center;gap:10px;font-weight:700}.dot{width:10px;height:10px;border-radius:50%;background:#9be6c7}.side-bottom small{display:block;margin:5px 0 22px 20px;color:#d2eaff}.logout{font-weight:700;display:flex;gap:10px;align-items:center;padding:8px 4px}.main{min-width:0;flex:1;padding:30px 38px 42px;margin-left:254px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.top h1{margin:0 0 6px;font-size:27px;color:#263d58}.sub{color:var(--muted);font-size:13px}.profile{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 18px 9px 10px;display:flex;align-items:center;gap:12px;min-width:235px}.avatar{width:38px;height:38px;background:var(--blue);color:white;border-radius:50%;display:grid;place-items:center;font-weight:800}.profile b{font-size:13px}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:27px}.stat,.panel,.shortcut{background:#fff;border:1px solid var(--line);border-radius:16px}.stat{padding:19px 20px;min-height:124px}.stat-label{font-size:11px;font-weight:800;color:#7189a6}.stat-value{font-size:32px;font-weight:800;margin:8px 0 6px;letter-spacing:-.5px}.pill{display:inline-block;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:800}.pill.green{color:#009a60;background:#e5f7ef}.pill.orange{color:#d98200;background:#fff3df}.pill.blue{color:#0879bd;background:#e6f3fc}.pill.red{color:#d93636;background:#ffe5e5}.section-title{font-size:20px;margin:0 0 15px}.shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-bottom:27px}.shortcut{padding:17px 18px;min-height:151px;display:flex;flex-direction:column;align-items:flex-start;transition:.15s}.shortcut:hover{border-color:#8ebbdc;transform:translateY(-2px)}.shortcut-icon{width:43px;height:43px;background:var(--sky);color:var(--blue);border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:12px}.shortcut b{font-size:14px;margin-bottom:5px}.shortcut small{font-size:11px;color:var(--muted);margin-bottom:10px}.shortcut strong{font-size:12px;color:#0079c3;margin-top:auto}.panel{padding:22px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2{font-size:18px;margin:0}.panel-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;font-size:10px;color:#7087a2;letter-spacing:.3px;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #e7eef5;font-size:12px}tbody tr:last-child td{border-bottom:0}.status{border-radius:18px;padding:6px 11px;font-size:10px;font-weight:800;display:inline-block;white-space:nowrap}.status.PENDIENTE{background:#fff3df;color:#d98200}.status.EN-PROCESO{background:#e6f3fc;color:#0879bd}.status.SERVIDO{background:#e5f7ef;color:#009a60}.status.REALIZADO{background:#e5f7ef;color:#009a60}.btn{border:0;border-radius:8px;padding:9px 13px;background:var(--blue2);color:#fff;font-weight:700;font-size:12px;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn-light{background:#e8f3fb;color:#0874b5}.btn-red{background:#fff0f0;color:#d43c3c}.btn-green{background:#e7f7ef;color:#078b59}.search,.field,select,input[type=date],input[type=number],input[type=text],input[type=password]{border:1px solid #d4e1ed;border-radius:8px;padding:10px 12px;font:inherit;font-size:12px;color:var(--ink);background:#fff;min-width:0}.search{width:270px}.filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0 18px}.filters label,.form-grid label{display:grid;gap:6px;font-size:11px;color:#6f86a2;font-weight:700}.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.metric-list{display:grid;gap:14px}.metric-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:12px}.bar{height:8px;background:#edf3f8;border-radius:10px;overflow:hidden;margin-top:7px}.bar span{height:100%;display:block;background:#1682c4;border-radius:10px}.waitress-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #edf2f7;font-size:12px}.waitress-row:last-child{border:0}.initials{width:30px;height:30px;border-radius:50%;background:#e7f3fc;color:#0874b5;font-weight:800;display:inline-grid;place-items:center;margin-right:9px}.order-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.order-card{border:1px solid var(--line);border-radius:13px;padding:17px;background:#fff}.order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}.order-head b{font-size:15px}.eyebrow{font-size:10px;color:#8295aa;font-weight:800;letter-spacing:.4px;margin:12px 0 7px}.order-card p{font-size:12px;margin:5px 0}.order-card ul{padding-left:17px;margin:5px 0}.order-card li{font-size:12px;padding:3px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0}.form-grid .wide{grid-column:1/-1}.notice{padding:11px 14px;border-radius:9px;margin-bottom:15px;font-size:12px;background:#e5f7ef;color:#078b59}.notice.error{background:#fff0f0;color:#c93636}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.price-input{width:100px}.account-layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.5fr);gap:18px}.account-form{align-self:start}.account-form h3{margin:0 0 5px;font-size:17px}.account-form>p{font-size:12px;color:var(--muted);margin:0 0 15px}.account-form .btn{margin-top:14px}.muted{color:var(--muted)}.link-action{color:#0879bd;font-weight:700}.menu-banner{display:flex;align-items:center;justify-content:space-between;gap:18px}.menu-banner p{color:var(--muted);font-size:13px}.menu-banner .btn{white-space:nowrap}
+.ventas-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.ventas-actions p{margin:0;font-size:12px;color:var(--muted)}.btn-export{display:inline-flex;align-items:center;gap:8px;background:var(--green);padding:11px 16px;font-size:13px}.export-form{display:flex;gap:8px;align-items:center}.aviso-ventas{margin-top:6px!important;color:#b26a00!important;background:#fff3df;padding:8px 11px;border-radius:8px;max-width:620px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,38,62,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;width:100%;max-width:480px;max-height:calc(100vh - 36px);overflow-y:auto;box-shadow:0 20px 60px rgba(14,40,70,.35);animation:modalIn .18s ease-out}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}.modal-head h3{margin:0;font-size:18px}.modal-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}.modal-close{border:0;background:#eef4fa;color:#4c6684;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;flex-shrink:0}.modal-close:hover{background:#dde9f4}.modal-body{padding:16px 22px 6px}.modal-body .notice{margin:0 0 4px}.modal-foot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:14px 22px 20px}body.modal-abierto{overflow:hidden}.modal-confirm{max-width:420px;text-align:center}.modal-confirm .modal-body{padding:26px 24px 8px}.confirm-icon{width:54px;height:54px;border-radius:50%;background:#fff0f0;color:#d43c3c;display:grid;place-items:center;font-size:26px;font-weight:800;margin:0 auto 14px}.modal-confirm h3{margin:0 0 8px;font-size:18px}.modal-confirm .confirm-nombre{font-size:13px;margin:0 0 12px}.modal-confirm .confirm-nota{font-size:12px;color:#078b59;background:#e5f7ef;border-radius:8px;padding:9px 11px;margin:0}.modal-confirm .modal-foot{justify-content:center}.btn-danger{background:var(--red);color:#fff}@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:1150px){.sidebar{width:220px}.main{padding:25px;margin-left:220px}.shortcuts{grid-template-columns:repeat(3,1fr)}.order-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.layout{display:block}.sidebar{width:100%;padding:14px;position:static;height:auto;overflow:visible}.main{margin-left:0!important}.brand{padding-bottom:12px}.side-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;padding-top:12px}.nav a{white-space:nowrap;padding:10px}.main{padding:20px 14px}.cards{grid-template-columns:repeat(2,1fr)}.shortcuts{grid-template-columns:repeat(2,1fr)}.grid-two,.account-layout{grid-template-columns:1fr}.top{align-items:flex-start}.profile{min-width:0}.order-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat-value{font-size:25px}.shortcuts{grid-template-columns:1fr 1fr}.main{padding:16px 10px}.top h1{font-size:21px}.profile{display:none}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" th:href="@{/admin}"><span class="brand-mark">MMR</span><span class="brand-name">Mero Mero<small>ROMERO</small></span></a>
+  <div class="side-label">PANEL DE ADMINISTRADOR</div>
+  <nav class="nav">
+    <a th:href="@{/admin(seccion='inicio')}" th:classappend="${seccion == 'inicio'} ? ' active' : ''"><span class="ico">⌂</span>Inicio</a>
+    <a th:href="@{/admin(seccion='ventas')}" th:classappend="${seccion == 'ventas'} ? ' active' : ''"><span class="ico">▣</span>Ventas del día</a>
+    <a th:href="@{/admin(seccion='pedidos')}" th:classappend="${seccion == 'pedidos'} ? ' active' : ''"><span class="ico">▤</span>Pedidos de meseras</a>
+    <a th:href="@{/admin(seccion='platos')}" th:classappend="${seccion == 'platos'} ? ' active' : ''"><span class="ico">♜</span>Control de platos</a>
+    <a th:href="@{/admin(seccion='precios')}" th:classappend="${seccion == 'precios'} ? ' active' : ''"><span class="ico">◇</span>Actualizar precios</a>
+    <a th:href="@{/admin(seccion='historial')}" th:classappend="${seccion == 'historial'} ? ' active' : ''"><span class="ico">◷</span>Historial de pedidos</a>
+    <a th:href="@{/menu}"><span class="ico">☰</span>Menú digital</a>
+    <a th:href="@{/admin(seccion='cuentas')}" th:classappend="${seccion == 'cuentas'} ? ' active' : ''"><span class="ico">♙</span>Cuentas de meseros</a>
+  </nav>
+  <div class="side-bottom"><div class="session"><span class="dot"></span>Sesión activa</div><small>Administrador · <span th:text="${adminUsuario}">Admin</span></small><a class="logout" th:href="@{/admin/salir}">⇥ Cerrar sesión</a></div>
+</aside>
+<main class="main">
+<header class="top">
+  <div>
+    <h1 th:switch="${seccion}"><span th:case="'inicio'">Bienvenido, Administrador</span><span th:case="'ventas'">Ventas del día</span><span th:case="'pedidos'">Pedidos de meseras</span><span th:case="'platos'">Control de platos</span><span th:case="'precios'">Actualizar precios</span><span th:case="'historial'">Historial de pedidos</span><span th:case="'cuentas'">Cuentas de meseros</span><span th:case="*">Panel de administrador</span></h1>
+    <div class="sub" th:if="${seccion == 'inicio'}" th:text="'Resumen del día · ' + ${fechaHoy}">Resumen del día</div>
+    <div class="sub" th:unless="${seccion == 'inicio'}" th:text="${seccion == 'ventas' ? 'Control de ventas diario' : seccion == 'pedidos' ? 'Pedidos activos de las meseras' : seccion == 'platos' ? 'Stock y disponibilidad de cada presentación' : seccion == 'precios' ? 'Precio de cada presentación del menú' : seccion == 'historial' ? 'Pedidos cobrados' : 'Crea y administra las cuentas de acceso del personal'}">Panel</div>
+  </div>
+  <div class="profile"><span class="avatar">AD</span><span><b>Administrador</b><small>Administrador</small></span></div>
+</header>
+<div th:if="${mensaje}" class="notice" th:text="${mensaje}"></div><div th:if="${error != null and editarMesera == null}" class="notice error" th:text="${error}"></div>
+
+<!-- INICIO -->
+<section th:if="${seccion == 'inicio'}">
+  <div class="cards">
+    <div class="stat"><div class="stat-label">VENTAS DE HOY</div><div class="stat-value" th:text="${'S/ ' + #numbers.formatDecimal(totalHoy,1,2)}">S/ 0.00</div><span class="pill green" th:text="${cantidadCobrados + ' pedidos cobrados'}">0 pedidos cobrados</span></div>
+    <div class="stat"><div class="stat-label">PEDIDOS PENDIENTES</div><div class="stat-value" th:text="${#numbers.formatInteger(pendientes,1)}">00</div><span class="pill orange">Por atender</span></div>
+    <div class="stat"><div class="stat-label">EN PREPARACIÓN</div><div class="stat-value" th:text="${#numbers.formatInteger(enPreparacion,1)}">00</div><span class="pill blue">En cocina</span></div>
+    <div class="stat"><div class="stat-label">PRESENTACIONES AGOTADAS</div><div class="stat-value" th:text="${#numbers.formatInteger(agotados,1)}">00</div><span class="pill red">Sin disponibilidad</span></div>
+  </div>
+  <h2 class="section-title">Accesos directos</h2>
+  <div class="shortcuts">
+    <a class="shortcut" th:href="@{/admin(seccion='ventas')}"><span class="shortcut-icon">▣</span><b>Ventas del día</b><small>Control de ventas diario</small><strong>Ver ventas</strong></a>
+    <a class="shortcut" th:href="@{/admin(seccion='pedidos')}"><span class="shortcut-icon">▤</span><b>Pedidos de meseras</b><small>Revisa y actualiza pedidos</small><strong>Ver pedidos</strong></a>
+    <a class="shortcut" th:href="@{/admin(seccion='platos')}"><span class="shortcut-icon">♜</span><b>Control de platos</b><small>Stock y disponibilidad</small><strong>Controlar platos</strong></a>
+    <a class="shortcut" th:href="@{/admin(seccion='precios')}"><span class="shortcut-icon">◇</span><b>Actualizar precios</b><small>Precio por presentación</small><strong>Editar precios</strong></a>
+    <a class="shortcut" th:href="@{/admin(seccion='historial')}"><span class="shortcut-icon">◷</span><b>Historial de pedidos</b><small>Pedidos finalizados</small><strong>Ver historial</strong></a>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h2>Actividad reciente</h2><p>Últimos pedidos registrados</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>PEDIDO</th><th>MESA</th><th>MESERA</th><th>ESTADO</th></tr></thead><tbody>
+      <tr th:each="p : ${pedidosRecientes}"><td th:text="'#' + ${#numbers.formatInteger(p.idPedido,3)}">#024</td><td th:text="${'Mesa ' + p.numeroMesa}">Mesa 4</td><td th:text="${p.nombreMesera}">Maria</td><td><span class="status" th:classappend="${#strings.replace(p.estado,' ','-')}" th:text="${p.estado}">PENDIENTE</span></td></tr>
+      <tr th:if="${#lists.isEmpty(pedidosRecientes)}"><td colspan="4" class="empty">Todavía no hay pedidos registrados.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- VENTAS -->
+<section th:if="${seccion == 'ventas'}">
+  <div class="ventas-actions">
+    <div>
+      <p>Descarga en Excel (.xlsx) los pedidos <b>cobrados</b> del día que elijas.</p>
+      <p th:if="${cantidadCobrados == 0}" class="aviso-ventas">Hoy todavía no hay pedidos cobrados. Una venta cuenta cuando la mesera la cobra en "Mis pedidos" (después de que cocina la marque como servida). Para ventas de otro día, cambia la fecha.</p>
+    </div>
+    <form class="export-form" method="get" th:action="@{/admin/ventas/exportar}">
+      <input type="date" name="fecha" th:value="${fechaActual}" th:max="${fechaActual}" required>
+      <button class="btn btn-export" type="submit"><span>⭳</span>Exportar ventas</button>
+    </form>
+  </div>
+  <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="stat"><div class="stat-label">TOTAL VENDIDO</div><div class="stat-value" th:text="${'S/ ' + #numbers.formatDecimal(totalHoy,1,2)}">S/ 0.00</div><span class="pill green">Ventas cobradas hoy</span></div>
+    <div class="stat"><div class="stat-label">PEDIDOS COBRADOS</div><div class="stat-value" th:text="${cantidadCobrados}">0</div><span class="pill blue">Estado REALIZADO</span></div>
+    <div class="stat"><div class="stat-label">PLATOS VENDIDOS</div><div class="stat-value" th:text="${platosVendidos}">0</div><span class="pill blue">Unidades</span></div>
+  </div>
+  <div class="grid-two">
+    <div class="panel"><div class="panel-head"><div><h2>Ventas por método de pago</h2><p>Efectivo, Yape, Plin y Tarjeta</p></div></div><div class="metric-list"><div th:each="v : ${ventasPago}"><div class="metric-row"><b th:text="${v.key}">Efectivo</b><span th:text="${'S/ ' + #numbers.formatDecimal(v.value,1,2)}">S/ 0.00</span></div><div class="bar"><span th:style="${'width:' + (totalHoy > 0 ? (v.value * 100 / totalHoy) : 0) + '%'}"></span></div></div></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Ventas por mesera</h2><p>Total cobrado por cada mesera</p></div></div><div th:if="${#maps.isEmpty(ventasMesera)}" class="empty">Aún no hay ventas cobradas hoy.</div><div th:each="v : ${ventasMesera}" class="waitress-row"><span><i class="initials" th:text="${#strings.substring(v.key,0,1)}">M</i><b th:text="${v.key}">Maria</b></span><strong th:text="${'S/ ' + #numbers.formatDecimal(v.value,1,2)}">S/ 0.00</strong></div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h2>Platos más vendidos hoy</h2><p>Por unidades vendidas</p></div></div><div th:if="${#lists.isEmpty(masVendidos)}" class="empty">Aún no hay platos vendidos hoy.</div><div th:each="v,iter : ${masVendidos}" class="waitress-row"><b th:text="${iter.count + '. ' + v.key}">1. Ceviche</b><strong th:text="${v.value + ' u.'}">0 u.</strong></div></div>
+</section>
+
+<!-- PEDIDOS ACTIVOS -->
+<section th:if="${seccion == 'pedidos'}">
+  <div class="order-grid">
+    <article class="order-card" th:each="p : ${pedidosActivos}">
+      <div class="order-head"><b th:text="${'PEDIDO #' + #numbers.formatInteger(p.idPedido,3)}">PEDIDO #024</b><span class="status" th:classappend="${#strings.replace(p.estado,' ','-')}" th:text="${p.estado}">PENDIENTE</span></div>
+      <p th:text="${'Mesa ' + p.numeroMesa}">Mesa 4</p><div class="eyebrow">MESERA</div><p><b th:text="${p.nombreMesera}">María</b></p>
+      <div class="eyebrow">PLATOS Y CANTIDADES</div><ul><li th:each="it : ${p.items}" th:text="${it.cantidad + ' × ' + it.productoPrecio.producto.nombre + ' · ' + it.productoPrecio.tamano}">1 × Ceviche</li></ul>
+      <div class="eyebrow">OBSERVACIONES</div><p th:text="${#strings.isEmpty(p.observaciones) ? 'Sin observaciones' : p.observaciones}">Sin observaciones</p>
+    </article>
+    <div class="panel empty" th:if="${#lists.isEmpty(pedidosActivos)}" style="grid-column:1/-1">No hay pedidos activos en este momento.</div>
+  </div>
+</section>
+
+<!-- CONTROL PLATOS -->
+<section th:if="${seccion == 'platos'}">
+  <div class="panel"><div class="panel-head"><div><h2>Productos y presentaciones</h2><p>Cada presentación tiene su propio stock.</p></div><input id="buscarPlato" class="search" type="text" placeholder="Buscar producto" autocomplete="off" oninput="filtrarPlatos(this.value)"></div>
+    <div class="table-wrap"><table id="tablaPlatos"><thead><tr><th>PRODUCTO</th><th>CATEGORÍA</th><th>TAMAÑO</th><th>PRECIO</th><th>TIEMPO</th><th>ESTADO</th><th>STOCK</th><th>ACTUALIZAR</th></tr></thead><tbody>
+      <tr th:each="pp : ${presentaciones}" th:attr="data-nombre=${pp.producto.nombre}"><td><b th:text="${pp.producto.nombre}">Ceviche</b></td><td th:text="${pp.producto.categoria.nombre}">Ceviches</td><td th:text="${pp.tamano}">Personal</td><td th:text="${'S/ ' + #numbers.formatDecimal(pp.precio,1,2)}">S/ 25.00</td><td th:text="${pp.tiempoPreparacion}">15 min</td><td><span class="pill" th:classappend="${pp.estado == 'AGOTADO' ? ' red' : ' green'}" th:text="${pp.estado}">Disponible</span></td><td><b th:text="${pp.stock + ' unid.'}">30 unid.</b></td><td><form th:action="@{/admin/stock}" method="post" style="display:flex;gap:6px"><input type="hidden" name="idPrecio" th:value="${pp.idPrecio}"><input type="number" name="nuevoStock" min="0" required style="width:70px" th:value="${pp.stock}"><button class="btn" type="submit">Actualizar</button></form></td></tr>
+      <tr id="sinResultadosPlatos" style="display:none"><td colspan="8" class="empty">Ningún producto empieza con esas letras.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section th:if="${seccion == 'precios'}">
+  <div class="panel"><div class="panel-head"><div><h2>Precio por presentación</h2><p>Escribe el nuevo precio y pulsa Actualizar.</p></div><input id="buscarPrecio" class="search" type="text" placeholder="Buscar producto" autocomplete="off" oninput="filtrarTabla('tablaPrecios','sinResultadosPrecios',this.value)"></div>
+    <div class="table-wrap"><table id="tablaPrecios"><thead><tr><th>PRODUCTO</th><th>CATEGORÍA</th><th>TAMAÑO</th><th>PRECIO ACTUAL</th><th>NUEVO PRECIO</th><th>ACTUALIZAR</th></tr></thead><tbody>
+      <tr th:each="pp : ${presentaciones}"><td><b th:text="${pp.producto.nombre}">Ceviche</b></td><td th:text="${pp.producto.categoria.nombre}">Ceviches</td><td th:text="${pp.tamano}">Personal</td><td th:text="${'S/ ' + #numbers.formatDecimal(pp.precio,1,2)}">S/ 25.00</td><td><form th:id="${'precio-' + pp.idPrecio}" th:action="@{/admin/precio}" method="post"><input type="hidden" name="idPrecio" th:value="${pp.idPrecio}"><input class="price-input" type="number" name="nuevoPrecio" min="0.01" step="0.01" required th:value="${pp.precio}"></form></td><td><button class="btn" type="submit" th:form="${'precio-' + pp.idPrecio}">Actualizar</button></td></tr>
+      <tr id="sinResultadosPrecios" style="display:none"><td colspan="6" class="empty">Ningún producto empieza con esas letras.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- HISTORIAL -->
+<section th:if="${seccion == 'historial'}">
+  <div class="panel"><div class="panel-head"><div><h2>Pedidos cobrados</h2><p>Consulta los pedidos finalizados.</p></div></div>
+    <form class="filters" method="get" th:action="@{/admin}"><input type="hidden" name="seccion" value="historial"><label>FECHA<input type="date" name="fecha" th:value="${fechaFiltro}"></label><label>MESA<select name="mesa"><option value="0">Todas las mesas</option><option th:each="n : ${#numbers.sequence(1,25)}" th:value="${n}" th:selected="${filtroMesa == n}" th:text="${'Mesa ' + n}">Mesa</option></select></label><label>MESERA<select name="mesera"><option value="">Todas las meseras</option><option th:each="n : ${meserasHistorial}" th:value="${n}" th:selected="${#strings.equalsIgnoreCase(filtroMesera, n)}" th:text="${n}">Maria</option></select></label><button class="btn" type="submit">Aplicar filtros</button></form>
+    <div class="sub" style="margin-bottom:12px" th:text="${'Total vendido: S/ ' + #numbers.formatDecimal(totalFecha,1,2)}">Total vendido</div>
+    <div class="table-wrap"><table><thead><tr><th>N.º</th><th>MESA</th><th>MESERA</th><th>PLATOS</th><th>TOTAL</th><th>PAGO</th><th>HORA DE FINALIZACIÓN</th><th>T. PREPARACIÓN</th></tr></thead><tbody>
+      <tr th:each="p : ${historial}"><td th:text="${'#' + p.idPedido}">#18</td><td th:text="${'Mesa ' + p.numeroMesa}">Mesa 4</td><td th:text="${p.nombreMesera}">Maria</td><td><span th:each="it,iter : ${p.items}" th:text="${it.productoPrecio.producto.nombre + ' · ' + it.productoPrecio.tamano + ' × ' + it.cantidad + (iter.last ? '' : '; ')}">Plato</span></td><td th:text="${'S/ ' + #numbers.formatDecimal(p.total,1,2)}">S/ 70.00</td><td th:text="${p.metodoPago}">Yape</td><td th:text="${p.fechaHoraRealizado != null ? #temporals.format(p.fechaHoraRealizado,'HH:mm') : '-'}">14:32</td><td th:text="${p.duracionPreparacion}">20 min</td></tr>
+      <tr th:if="${#lists.isEmpty(historial)}"><td colspan="8" class="empty">No se encontraron pedidos cobrados para estos filtros.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- CUENTAS -->
+<section th:if="${seccion == 'cuentas'}">
+  <div class="panel" style="margin-bottom:18px"><div class="panel-head"><div><h2>Personal de sala</h2><p>Crea y administra las cuentas de acceso del personal.</p></div><span class="pill blue" th:text="${#numbers.formatInteger(#lists.size(personal),1) + ' meseras registradas'}">06 meseras registradas</span></div></div>
+  <div class="account-layout">
+    <!-- Formulario de nueva cuenta: siempre visible -->
+    <div class="panel account-form">
+      <h3>Nueva cuenta de mesera</h3><p>Completa los datos para crear el acceso.</p>
+      <form th:action="@{/admin/meseras/guardar}" method="post" id="formNueva">
+        <div class="form-grid">
+          <label>NOMBRES<input type="text" name="nombre" required placeholder="Ej. María" th:value="${datosNueva != null ? datosNueva['nombre'] : ''}"></label>
+          <label>APELLIDOS<input type="text" name="apellido" required placeholder="Ej. Torres" th:value="${datosNueva != null ? datosNueva['apellido'] : ''}"></label>
+          <label class="wide">USUARIO<input type="text" name="usuario" required placeholder="Ej. maria.torres" autocomplete="off" th:value="${datosNueva != null ? datosNueva['usuario'] : ''}"></label>
+          <label class="wide">CREAR CONTRASEÑA<input type="password" name="password" id="nuevaPassword" required minlength="8" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></label>
+          <label class="wide">CONFIRMAR CONTRASEÑA<input type="password" name="confirmarPassword" id="nuevaConfirmar" required minlength="8" placeholder="Repite la contraseña" autocomplete="new-password"></label>
+        </div>
+        <p class="muted" style="font-size:11px">La contraseña se guarda de forma segura.</p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-light" type="reset">Limpiar</button><button class="btn" type="submit">Crear cuenta</button></div>
+      </form>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Meseras registradas</h2><p>Cuentas con acceso al sistema de pedidos</p></div><input id="buscarMesero" class="search" placeholder="Buscar mesera" oninput="filtrarFilas('tablaMeseros',this.value)"></div>
+      <div class="table-wrap"><table id="tablaMeseros"><thead><tr><th>MESERA</th><th>USUARIO</th><th>CREADA</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+        <tr th:each="m : ${personal}"><td><b th:text="${m.nombre + ' ' + (m.apellido == null ? '' : m.apellido)}">María Torres</b></td><td th:text="${m.usuario == null ? 'Sin cuenta' : m.usuario}">maria</td><td th:text="${m.fechaCreacion == null ? '-' : #temporals.format(m.fechaCreacion,'dd/MM/yyyy')}">02/11/2026</td><td><span class="pill" th:classappend="${m.activa ? ' green' : ' red'}" th:text="${m.activa ? 'Activa' : 'Desactivada'}">Activa</span></td><td style="white-space:nowrap"><button type="button" class="btn btn-light btn-editar" th:attr="data-id=${m.idMesera},data-nombre=${m.nombre},data-apellido=${m.apellido == null ? '' : m.apellido},data-usuario=${m.usuario == null ? '' : m.usuario}">Editar</button><form th:action="@{/admin/meseras/estado}" method="post" style="display:inline;margin-left:8px"><input type="hidden" name="idMesera" th:value="${m.idMesera}"><input type="hidden" name="activa" th:value="${!m.activa}"><button class="btn" th:classappend="${m.activa ? ' btn-red' : ' btn-green'}" type="submit" th:text="${m.activa ? 'Desactivar' : 'Activar'}">Desactivar</button></form><button type="button" class="btn btn-danger btn-eliminar" style="margin-left:8px" th:attr="data-id=${m.idMesera},data-nombre=${m.nombre + ' ' + (m.apellido == null ? '' : m.apellido)}">Eliminar</button></td></tr>
+        <tr th:if="${#lists.isEmpty(personal)}"><td colspan="5" class="empty">No hay meseras registradas.</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <!-- Cuenta del perfil de cocina -->
+  <div class="panel"><div class="panel-head"><div><h2>Cocina</h2><p>Cuenta con acceso al panel de cocina</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>CARGO</th><th>USUARIO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+      <tr th:each="c : ${cuentasCocina}"><td><b>Cocina</b></td><td th:text="${c.nombreUsuario}">cocina</td><td><span class="pill" th:classappend="${c.activo ? ' green' : ' red'}" th:text="${c.activo ? 'Activa' : 'Desactivada'}">Activa</span></td><td><button type="button" class="btn btn-light btn-editar-cocina" th:attr="data-id=${c.idUsuario},data-usuario=${c.nombreUsuario}">Editar</button></td></tr>
+      <tr th:if="${#lists.isEmpty(cuentasCocina)}"><td colspan="4" class="empty">No hay cuenta de cocina registrada.</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <!-- Ventana modal de edición de la cuenta de cocina -->
+  <div class="modal-backdrop" id="modalEditarCocina" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCocinaTitulo">
+      <div class="modal-head">
+        <div><h3 id="modalCocinaTitulo">Editar cuenta de cocina</h3><p>Modifica los datos y pulsa Guardar cambios.</p></div>
+        <button type="button" class="modal-close" data-cerrar-modal aria-label="Cerrar">&times;</button>
+      </div>
+      <form th:action="@{/admin/cocina/guardar}" method="post" id="formEditarCocina">
+        <div class="modal-body">
+          <input type="hidden" name="idUsuario" id="cocinaId">
+          <div class="form-grid">
+            <label class="wide">USUARIO<input type="text" name="usuario" id="cocinaUsuario" required autocomplete="off"></label>
+            <label class="wide">NUEVA CONTRASEÑA (OPCIONAL)<input type="password" name="password" id="cocinaPassword" minlength="4" placeholder="Déjalo vacío para mantener la actual" autocomplete="new-password"></label>
+            <label class="wide">CONFIRMAR NUEVA CONTRASEÑA<input type="password" name="confirmarPassword" id="cocinaConfirmar" minlength="4" placeholder="Repite la nueva contraseña" autocomplete="new-password"></label>
+          </div>
+          <p class="muted" style="font-size:11px;margin:4px 0 0">Si dejas la contraseña vacía, se conserva la actual.</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" data-cerrar-modal>Cancelar y regresar</button>
+          <button type="submit" class="btn">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ventana modal de edición -->
+  <div class="modal-backdrop" id="modalEditar" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalEditarTitulo">
+      <div class="modal-head">
+        <div><h3 id="modalEditarTitulo">Editar cuenta de mesera</h3><p>Modifica los datos y pulsa Guardar cambios.</p></div>
+        <button type="button" class="modal-close" data-cerrar-modal aria-label="Cerrar">&times;</button>
+      </div>
+      <form th:action="@{/admin/meseras/guardar}" method="post" id="formEditar">
+        <div class="modal-body">
+          <div class="notice error" th:if="${error != null and editarMesera != null}" th:text="${error}"></div>
+          <input type="hidden" name="idMesera" id="editId">
+          <div class="form-grid">
+            <label>NOMBRES<input type="text" name="nombre" id="editNombre" required></label>
+            <label>APELLIDOS<input type="text" name="apellido" id="editApellido" required></label>
+            <label class="wide">USUARIO<input type="text" name="usuario" id="editUsuario" required autocomplete="off"></label>
+            <label class="wide">NUEVA CONTRASEÑA (OPCIONAL)<input type="password" name="password" id="editPassword" minlength="8" placeholder="Déjalo vacío para mantener la actual" autocomplete="new-password"></label>
+            <label class="wide">CONFIRMAR NUEVA CONTRASEÑA<input type="password" name="confirmarPassword" id="editConfirmar" minlength="8" placeholder="Repite la nueva contraseña" autocomplete="new-password"></label>
+          </div>
+          <p class="muted" style="font-size:11px;margin:4px 0 0">Si dejas la contraseña vacía, se conserva la actual.</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" data-cerrar-modal>Cancelar y regresar</button>
+          <button type="submit" class="btn">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Ventana de confirmación para eliminar una cuenta -->
+  <div class="modal-backdrop" id="modalEliminar" aria-hidden="true">
+    <div class="modal modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="modalEliminarTitulo" aria-describedby="modalEliminarNota">
+      <form th:action="@{/admin/meseras/eliminar}" method="post">
+        <div class="modal-body">
+          <div class="confirm-icon">!</div>
+          <h3 id="modalEliminarTitulo">¿Estás seguro de que deseas eliminar esta cuenta?</h3>
+          <p class="confirm-nombre">Cuenta: <b id="eliminarNombre">María Torres</b></p>
+          <p class="confirm-nota" id="modalEliminarNota">Se eliminará solo el acceso al sistema. Sus ventas y pedidos anteriores se conservarán en el historial y los reportes.</p>
+          <input type="hidden" name="idMesera" id="eliminarId">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" data-cerrar-modal id="eliminarCancelar">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Datos para reabrir la ventana si hubo un error de validación al editar -->
+  <script th:if="${editarMesera != null}" th:inline="javascript">
+    window.EDICION_PENDIENTE = {
+      id: /*[[${editarMesera.idMesera}]]*/ 0,
+      nombre: /*[[${datosEdicion != null ? datosEdicion['nombre'] : editarMesera.nombre}]]*/ '',
+      apellido: /*[[${datosEdicion != null ? datosEdicion['apellido'] : (editarMesera.apellido == null ? '' : editarMesera.apellido)}]]*/ '',
+      usuario: /*[[${datosEdicion != null ? datosEdicion['usuario'] : (editarMesera.usuario == null ? '' : editarMesera.usuario)}]]*/ ''
+    };
+  </script>
+</section>
+</main>
+</div>
+<script>
+  // ===== Buscador general (solo busca al inicio del texto) =====
+  function filtrarFilas(tablaId, texto){
+    const q = (texto||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+    document.querySelectorAll('#'+tablaId+' tbody tr').forEach(f => {
+      // Extraemos el texto de la fila y lo normalizamos
+      const textoFila = f.innerText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      // Mostramos si el texto de la fila empieza con la búsqueda o si está vacío
+      f.style.display = (q === '' || textoFila.startsWith(q)) ? '' : 'none';
+    });
+  }
+
+  // ===== CONTROL DE PLATOS: búsqueda solo al inicio =====
+  function normalizarTexto(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+
+  function filtrarPlatos(texto){ filtrarTabla('tablaPlatos','sinResultadosPlatos',texto); }
+
+  
+  function filtrarTabla(tablaId, vacioId, texto){
+    const q = normalizarTexto(texto);
+    const tbody = document.querySelector('#'+tablaId+' tbody');
+    if (!tbody) return;
+    
+    const filas = Array.from(tbody.querySelectorAll('tr')).filter(f => f.id !== vacioId);
+    
+    
+    filas.forEach((f, i) => { if (f.dataset.orden === undefined) f.dataset.orden = i; });
+    
+   
+    filas.sort((a, b) => a.dataset.orden - b.dataset.orden);
+
+    let visibles = 0;
+    
+    filas.forEach(f => {
+      const nombreProducto = f.cells[0] ? normalizarTexto(f.cells[0].innerText) : '';
+      
+      // Muestra si empieza con el texto buscado o si el texto está vacío
+      if (q === '' || nombreProducto.startsWith(q)) {
+        f.style.display = '';
+        visibles++;
+      } else {
+        f.style.display = 'none';
+      }
+      tbody.appendChild(f); 
+    });
+
+    
+    let vacio = document.getElementById(vacioId);
+    if (!vacio) {
+      vacio = document.createElement('tr');
+      vacio.id = vacioId;
+      const cols = document.querySelectorAll('#'+tablaId+' thead th').length || 1;
+      vacio.innerHTML = '<td colspan="'+cols+'" class="empty">Ningún producto empieza con esas letras.</td>';
+    }
+    vacio.style.display = visibles === 0 ? '' : 'none';
+    tbody.appendChild(vacio);
+  }
+
+  // ===== CUENTAS DE MESERAS: validar que las contraseñas coincidan al crear =====
+  (function(){
+    const form=document.getElementById('formNueva');
+    if(!form) return;
+    const p=document.getElementById('nuevaPassword'), c=document.getElementById('nuevaConfirmar');
+    const revisar=()=>c.setCustomValidity(c.value!=='' && p.value!==c.value ? 'Las contraseñas no coinciden.' : '');
+    p.addEventListener('input',revisar); c.addEventListener('input',revisar);
+    form.addEventListener('submit',e=>{revisar(); if(!form.checkValidity()){e.preventDefault();form.reportValidity();}});
+    form.addEventListener('reset',()=>setTimeout(()=>c.setCustomValidity(''),0));
+  })();
+
+  // ===== CUENTAS DE MESERAS: confirmación para eliminar =====
+  (function(){
+    const modal=document.getElementById('modalEliminar');
+    if(!modal) return;
+    function abrir(id,nombre){
+      document.getElementById('eliminarId').value=id;
+      document.getElementById('eliminarNombre').textContent=(nombre||'').trim();
+      modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-abierto');
+      setTimeout(()=>document.getElementById('eliminarCancelar').focus(),50);
+    }
+    function cerrar(){
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-abierto');
+      document.getElementById('eliminarId').value='';
+    }
+    document.querySelectorAll('.btn-eliminar').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.id,b.dataset.nombre)));
+    modal.querySelectorAll('[data-cerrar-modal]').forEach(b=>b.addEventListener('click',cerrar));
+    modal.addEventListener('click',e=>{if(e.target===modal) cerrar();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && modal.classList.contains('open')) cerrar();});
+  })();
+
+  // ===== CUENTAS DE MESERAS: ventana modal de edición =====
+  (function(){
+    const modal=document.getElementById('modalEditar');
+    if(!modal) return;
+    const campo=id=>document.getElementById(id);
+    function abrir(d){
+      campo('editId').value=d.id; campo('editNombre').value=d.nombre||''; campo('editApellido').value=d.apellido||''; campo('editUsuario').value=d.usuario||'';
+      campo('editPassword').value=''; campo('editConfirmar').value='';
+      modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-abierto');
+      setTimeout(()=>campo('editNombre').focus(),50);
+    }
+    function cerrar(){
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-abierto');
+      const err=modal.querySelector('.notice.error'); if(err) err.remove();
+    }
+    document.querySelectorAll('.btn-editar').forEach(b=>b.addEventListener('click',()=>abrir({id:b.dataset.id,nombre:b.dataset.nombre,apellido:b.dataset.apellido,usuario:b.dataset.usuario})));
+    modal.querySelectorAll('[data-cerrar-modal]').forEach(b=>b.addEventListener('click',cerrar));
+    modal.addEventListener('click',e=>{if(e.target===modal) cerrar();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && modal.classList.contains('open')) cerrar();});
+    // Valida que la nueva contraseña coincida antes de enviar
+    document.getElementById('formEditar').addEventListener('submit',e=>{
+      const p=campo('editPassword'),c=campo('editConfirmar');
+      c.setCustomValidity(p.value!=='' && p.value!==c.value ? 'Las contraseñas no coinciden.' : '');
+      if(!e.target.checkValidity()){e.preventDefault();e.target.reportValidity();}
+    });
+    campo('editConfirmar').addEventListener('input',e=>e.target.setCustomValidity(''));
+    // Si hubo un error de validación al editar, la ventana se vuelve a abrir con los datos escritos
+    if(window.EDICION_PENDIENTE){
+      abrir(window.EDICION_PENDIENTE);
+      if(history.replaceState) history.replaceState(null,'',location.pathname+'?seccion=cuentas');
+    }
+  })();
+
+  // ===== CUENTA DE COCINA: ventana modal de edición =====
+  (function(){
+    const modal=document.getElementById('modalEditarCocina');
+    if(!modal) return;
+    const campo=id=>document.getElementById(id);
+    function abrir(d){
+      campo('cocinaId').value=d.id; campo('cocinaUsuario').value=d.usuario||'';
+      campo('cocinaPassword').value=''; campo('cocinaConfirmar').value='';
+      modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-abierto');
+      setTimeout(()=>campo('cocinaUsuario').focus(),50);
+    }
+    function cerrar(){
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-abierto');
+    }
+    document.querySelectorAll('.btn-editar-cocina').forEach(b=>b.addEventListener('click',()=>abrir({id:b.dataset.id,usuario:b.dataset.usuario})));
+    modal.querySelectorAll('[data-cerrar-modal]').forEach(b=>b.addEventListener('click',cerrar));
+    modal.addEventListener('click',e=>{if(e.target===modal) cerrar();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && modal.classList.contains('open')) cerrar();});
+    document.getElementById('formEditarCocina').addEventListener('submit',e=>{
+      const p=campo('cocinaPassword'),c=campo('cocinaConfirmar');
+      c.setCustomValidity(p.value!=='' && p.value!==c.value ? 'Las contraseñas no coinciden.' : '');
+      if(!e.target.checkValidity()){e.preventDefault();e.target.reportValidity();}
+    });
+    campo('cocinaConfirmar').addEventListener('input',e=>e.target.setCustomValidity(''));
+  })();
+</script>
+</body>
+</html>

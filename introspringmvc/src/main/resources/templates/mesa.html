@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mero Mero Romero - Elegir mesa</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; min-height: 100vh; padding: 20px;
+               background-color: #e0f7fa; background-image: linear-gradient(to bottom, #e0f7fa, #ffffff); }
+        .container { max-width: 980px; margin: 0 auto; background: #fff; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); padding: 28px 30px 32px; }
+        .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+               background: #0277bd; color: #fff; border-radius: 10px; padding: 14px 20px; margin-bottom: 24px; }
+        .saludo { display: flex; align-items: center; gap: 16px; }
+        .saludo img { height: 64px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .saludo h1 { margin: 0; font-size: 1.35em; }
+        .saludo p { margin: 3px 0 0; font-size: .9em; color: #d6efff; }
+        .salir { color: #fff; text-decoration: none; font-weight: bold; background: rgba(255,255,255,.15); padding: 9px 16px; border-radius: 6px; }
+        .salir:hover { background: rgba(255,255,255,.28); }
+        .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-pedidos { color: #fff; text-decoration: none; font-weight: bold; background: #8e24aa; padding: 9px 16px; border-radius: 6px; box-shadow: 0 3px 0 #4a148c; }
+        .btn-pedidos:hover { background: #ab47bc; }
+        h2 { color: #01579b; margin: 0 0 6px; }
+        .sub { color: #607d8b; margin: 0 0 18px; font-size: .95em; }
+        .leyenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85em; color: #455a64; margin-bottom: 18px; }
+        .leyenda span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+        .ley-libre::before { background: #43a047; } .ley-mia::before { background: #0277bd; } .ley-ocupada::before { background: #b0bec5; }
+        .error { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-weight: bold; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+        .grid form { margin: 0; }
+        .mesa { width: 100%; height: 112px; border-radius: 12px; border: 2px solid; background: #fff; cursor: pointer; font-family: inherit;
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: .15s; }
+        .mesa b { font-size: 1.9em; line-height: 1; }
+        .mesa small { font-size: .78em; font-weight: bold; text-transform: uppercase; letter-spacing: .3px; }
+        .mesa.LIBRE { border-color: #43a047; color: #2e7d32; }
+        .mesa.LIBRE:hover { background: #e8f5e9; transform: translateY(-2px); }
+        .mesa.MIA { border-color: #0277bd; color: #01579b; background: #e1f5fe; }
+        .mesa.MIA:hover { background: #b3e5fc; transform: translateY(-2px); }
+        .mesa.OCUPADA { border-color: #cfd8dc; color: #90a4ae; background: #f5f7f8; cursor: not-allowed; }
+        .mesa.actual { box-shadow: 0 0 0 4px rgba(2,119,189,.35); }
+        .volver { display: inline-block; margin-top: 22px; color: #0277bd; font-weight: bold; text-decoration: none; }
+        @media (max-width: 600px) {
+            .container { padding: 18px 14px; }
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .mesa { height: 92px; } .mesa b { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top">
+        <div class="saludo">
+            <img src="/logo.png" alt="Mero Mero Romero">
+            <div>
+                <h1 th:text="'Hola, ' + ${nombreMesera}">Hola, María</h1>
+                <p>Elige la mesa que vas a atender para ir al menú digital.</p>
+            </div>
+        </div>
+        <div class="acciones">
+            <a class="btn-pedidos" th:href="@{/mis-pedidos}">📋 Mis Pedidos</a>
+            <a class="salir" th:href="@{/mesera/salir}">⇥ Cerrar sesión</a>
+        </div>
+    </div>
+
+    <h2>¿Qué mesa vas a atender?</h2>
+    <p class="sub">Toca una mesa libre o una de tus mesas con pedidos activos.</p>
+    <div class="leyenda">
+        <span class="ley-libre">Libre</span>
+        <span class="ley-mia">Tu mesa (pedido activo)</span>
+        <span class="ley-ocupada">Atendida por otra mesera</span>
+    </div>
+
+    <div th:if="${error}" class="error" th:text="${error}">Error</div>
+
+    <div class="grid">
+        <form th:each="m : ${mesas}" th:action="@{/mesera/mesa}" method="post">
+            <input type="hidden" name="mesa" th:value="${m['numero']}">
+            <button type="submit" class="mesa"
+                    th:classappend="${m['estado'] + (mesaActual != null and mesaActual == m['numero'] ? ' actual' : '')}"
+                    th:disabled="${m['estado'] == 'OCUPADA'}"
+                    th:title="${m['estado'] == 'OCUPADA' ? 'Atendida por ' + m['mesera'] : 'Atender la mesa ' + m['numero']}">
+                <small>Mesa</small>
+                <b th:text="${m['numero']}">1</b>
+                <small th:switch="${m['estado']}">
+                    <span th:case="'LIBRE'">Libre</span>
+                    <span th:case="'MIA'">Tu mesa</span>
+                    <span th:case="*" th:text="${m['mesera']}">Ana</span>
+                </small>
+            </button>
+        </form>
+    </div>
+
+    <a class="volver" th:if="${mesaActual != null}" th:href="@{/menu}" th:text="'← Seguir atendiendo la mesa ' + ${mesaActual}">← Volver al menú</a>
+</div>
+</body>
+</html>
